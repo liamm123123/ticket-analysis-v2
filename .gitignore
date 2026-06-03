@@ -1,0 +1,24 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Java compiled output
+backend/target/
+
+# SQLite database (contains data, not source)
+backend/data/
+
+# Sensitive config — contains credentials, do NOT commit
+CLAUDE.md
+backend/src/main/resources/application.properties
+
+# Frontend build output & dependencies
+frontend/dist/
+frontend/node_modules/
+
+# Logs
+*.log
+nohup.out
+
+# Draft / scratch files
+scoring_skill_draft.md

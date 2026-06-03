@@ -1,0 +1,47 @@
+# MySQL (只读，拉取工单数据) — 替换为实际数据库地址和凭据
+mysql.host=YOUR_MYSQL_HOST
+mysql.port=3306
+mysql.database=muse
+mysql.username=YOUR_MYSQL_USERNAME
+mysql.password=YOUR_MYSQL_PASSWORD
+
+# PostgreSQL (本地持久化)
+pg.host=${PG_HOST:localhost}
+pg.port=${PG_PORT:5432}
+pg.database=${PG_DATABASE:ticket_analysis}
+pg.username=${PG_USERNAME:ticket_user}
+pg.password=${PG_PASSWORD:YOUR_PG_PASSWORD}
+
+# LLM — 支持 OpenAI 兼容接口（如 Claude via 中转服务）
+llm.provider=${LLM_PROVIDER:openai}
+llm.api-key=${OPENAI_API_KEY:${LLM_API_KEY:YOUR_LLM_API_KEY}}
+llm.base-url=${LLM_BASE_URL:https://api.openai.com}
+llm.batch-size=${LLM_BATCH_SIZE:5}
+llm.concurrency=${LLM_CONCURRENCY:2}
+llm.model.cached=${LLM_MODEL_CACHED:claude-sonnet-4-6}
+llm.model.freeform=${LLM_MODEL_FREEFORM:claude-sonnet-4-6}
+
+# DeepSeek (可选)
+deepseek.api-key=${DEEPSEEK_API_KEY:YOUR_DEEPSEEK_API_KEY}
+deepseek.base-url=${DEEPSEEK_BASE_URL:https://api.deepseek.com}
+scheduled.deepseek.sa.cron=${SCHEDULED_DEEPSEEK_SA_CRON:-}
+scheduled.deepseek.nsa.cron=${SCHEDULED_DEEPSEEK_NSA_CRON:-}
+
+# Analysis
+analysis.start-date=2026-01-01
+
+# Server
+server.port=8080
+spring.servlet.multipart.max-file-size=50MB
+spring.servlet.multipart.max-request-size=50MB
+
+# JWT
+jwt.secret=${JWT_SECRET:YOUR_JWT_SECRET_KEY_CHANGE_THIS}
+jwt.expiration-hours=168
+
+# Public API
+public.api-key=${PUBLIC_API_KEY:YOUR_PUBLIC_API_KEY}
+
+# Logging
+logging.level.com.geekplus=DEBUG
+logging.level.org.springframework.jdbc=WARN

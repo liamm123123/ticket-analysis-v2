@@ -1,0 +1,15 @@
+[Unit]
+Description=Ticket Analysis Backend
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/ticket_analysis_v2/backend
+EnvironmentFile=-/etc/ticket-analysis.env
+ExecStart=/usr/bin/java -Xms512m -Xmx1024m -jar /opt/ticket_analysis_v2/backend/ticket-analysis-1.0.0.jar
+Restart=always
+RestartSec=5
+User=root
+
+[Install]
+WantedBy=multi-user.target
